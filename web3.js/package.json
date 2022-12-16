@@ -37,11 +37,11 @@
     "/src"
   ],
   "scripts": {
-    "build": "npm run clean; cross-env NODE_ENV=production rollup -c; npm run type:gen; npm run flow:gen; npm run flow:check",
-    "build:fixtures": "set -ex; ./test/fixtures/noop-program/build.sh",
+    "build": "node init && npm run clean; cross-env NODE_ENV=production rollup -c; npm run type:gen; npm run flow:gen; npm run flow:check",
+    "build:fixtures": "node init && set -ex; ./test/fixtures/noop-program/build.sh",
     "clean": "rimraf ./coverage ./lib",
     "codecov": "set -ex; npm run test:cover; cat ./coverage/lcov.info | codecov",
-    "dev": "cross-env NODE_ENV=development rollup -c",
+    "dev": "node init && cross-env NODE_ENV=development rollup -c",
     "doc": "set -ex; typedoc --treatWarningsAsErrors",
     "flow:check": "flow check-contents < module.flow.js",
     "flow:gen": "flowgen lib/index.d.ts -o module.flow.js",
@@ -128,7 +128,7 @@
     "rollup-plugin-node-polyfills": "^0.2.1",
     "rollup-plugin-terser": "^7.0.2",
     "semantic-release": "^18.0.0",
-    "sinon": "^12.0.0",
+    "sinon": "^15.0.1",
     "start-server-and-test": "^1.12.0",
     "ts-node": "^10.0.0",
     "tslib": "^2.1.0",
